@@ -1,0 +1,43 @@
+{
+  "name": "sealine",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Private quantum-exposure disclosure with Ethereum Radar and QoreChain proof anchors.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "smoke:ethereum": "tsx tests/smoke/ethereum-public-key.ts",
+    "smoke:qoreseal": "tsx tests/smoke/qoreseal-offline.ts",
+    "smoke:qorechain": "tsx tests/smoke/qorechain-onchain.ts"
+  },
+  "dependencies": {
+    "@cosmjs/amino": "^0.39.0",
+    "@cosmjs/proto-signing": "^0.39.0",
+    "@cosmjs/stargate": "^0.39.0",
+    "@qorechain/pqc": "^0.2.3",
+    "@qorechain/qoreseal": "^0.1.0",
+    "@qorechain/qoresign": "^0.2.0",
+    "@qorechain/qorex-rainbowkit": "^0.1.0",
+    "@qorechain/qorex-types": "^0.1.0",
+    "@qorechain/react": "^0.14.0",
+    "@qorechain/sdk": "^0.14.0",
+    "cosmjs-types": "^0.11.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "viem": "^2.58.8"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.0",
+    "vitest": "^2.1.9"
+  }
+}
