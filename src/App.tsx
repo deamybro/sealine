@@ -156,8 +156,8 @@ export function App(): JSX.Element {
     <div className="app-shell">
       <header className="topbar">
         <button className="brand" onClick={() => setView("radar")}>
-          <span className="brand-mark">S</span>
-          <span>Sealine</span>
+          <span className="brand-mark" aria-hidden="true"><i /><i /></span>
+          <span className="brand-copy"><strong>Sealine</strong><small>Responsible disclosure</small></span>
         </button>
         <nav>
           <NavButton active={view === "radar"} onClick={() => setView("radar")}>Radar</NavButton>
@@ -212,6 +212,11 @@ export function App(): JSX.Element {
         )}
         {error && <div className="error-banner" role="alert">{error}</div>}
       </main>
+      <footer className="app-footer">
+        <span><i className="footer-live" /> Diana testnet</span>
+        <span>Client-side encryption</span>
+        <span>Only hashes reach the chain</span>
+      </footer>
     </div>
   );
 }
@@ -239,7 +244,8 @@ function RadarView({ onReport }: { onReport: (finding: RadarFinding) => void }):
   return (
     <div className="radar-page">
       <section className="radar-hero">
-        <p className="kicker">ETHEREUM EXPOSURE RADAR</p>
+        <div className="hero-status"><span>LIVE ETHEREUM READ</span><span>QORECHAIN PROOF</span></div>
+        <p className="kicker">QUANTUM EXPOSURE RADAR</p>
         <h1>See what Q‑Day can see.</h1>
         <p>Check whether an address has revealed its ECDSA public key, controls an upgradeable contract, and still holds value.</p>
         <form className="radar-search" onSubmit={scan}>
@@ -261,6 +267,7 @@ function RadarView({ onReport }: { onReport: (finding: RadarFinding) => void }):
       {finding && (
         <section className="radar-result">
           <div className="score-panel">
+            <span className="scan-complete"><i /> Scan complete</span>
             <div className={`score-ring rating-${finding.rating.toLowerCase()}`}><strong>{finding.score}</strong><span>/100</span></div>
             <p className="kicker">{finding.rating.toUpperCase()} RISK</p>
             <h2>{finding.headline}</h2>
